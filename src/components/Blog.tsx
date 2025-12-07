@@ -2,46 +2,52 @@ import { ArrowUpRight, BookOpen, Calendar } from "lucide-react";
 
 const blogPosts = [
   {
-    title: "Building a Scalable, Event-Driven Image Generation Notification System",
-    description: "How to architect a robust and modular backend for image generation workflows",
-    date: "Jul 2025",
-    url: "https://medium.com/python-in-plain-english/building-a-scalable-event-driven-image-generation-notification-system-517176b46e9e",
-    publication: "Python in Plain English",
+    title: "How Frontend Engineers Can Make AI Accessible",
+    description: "Building Intuitive Interfaces for AI-Powered Apps",
+    date: "Mar 2024",
+    url: "https://dev.to/haseeb1009/how-frontend-engineers-can-make-ai-accessible-building-intuitive-interfaces-for-ai-powered-apps-1dj7",
+    tags: ["frontend", "webdev", "javascript", "AI"],
+    reactions: 1,
   },
   {
-    title: "Rollout Control in Python: Build Your Feature Flag System",
-    description: "Learn how to build a flexible, user-targeted feature flag system using FastAPI and JSON storage",
-    date: "Jul 2025",
-    url: "https://medium.com/python-in-plain-english/rollout-control-in-python-build-your-feature-flag-system-71253f4677a6",
-    publication: "Python in Plain English",
+    title: "Best Time to Refactor: Tips for Refactoring a Legacy Code Base",
+    description: "Practical strategies for improving legacy codebases without breaking things",
+    date: "Jun 2024",
+    url: "https://dev.to/haseeb1009/best-time-to-refactor-tips-for-refactoring-a-legacy-code-base-1b51",
+    tags: ["refactoring", "legacy code"],
+    reactions: 4,
   },
   {
-    title: "A Complete Tutorial on LangChain",
-    description: "Building Language Model-Powered Applications with LangChain framework",
-    date: "Oct 2024",
-    url: "https://medium.com/python-in-plain-english/a-complete-tutorial-on-langchain-building-language-model-powered-applications-61b006e2ddd4",
-    publication: "Python in Plain English",
+    title: "The UseEvent Hook",
+    description: "Deep dive into the useEvent hook and when to use it in React applications",
+    date: "Sep 2022",
+    url: "https://dev.to/haseeb1009/the-useevent-hook-1c8l",
+    tags: ["react", "hooks"],
+    reactions: 20,
   },
   {
-    title: "From Junior to Senior: A Strategic Guide for Software Engineers",
-    description: "How I Leveled Up by Focusing on Visibility, Communication, and Tackling Complex Problems",
-    date: "Oct 2024",
-    url: "https://medium.com/@muhammad-haseeb/from-junior-to-senior-a-strategic-guide-for-software-engineers-651e6dfc4db4",
-    publication: "Personal Blog",
+    title: "Avoid Ignoring react-hooks/exhaustive-deps Linting Warnings",
+    description: "Why you shouldn't ignore exhaustive-deps warnings and how to fix them properly",
+    date: "Aug 2022",
+    url: "https://dev.to/haseeb1009/avoid-ignoring-react-hooksexhaustive-deps-linting-warnings-244f",
+    tags: ["react", "hooks", "linting"],
+    reactions: 17,
   },
   {
-    title: "Developing an API in Under 10 Minutes Using Django Rest Framework",
-    description: "A Beginner Guide to Developing an API with Django Rest Framework",
-    date: "Sep 2024",
-    url: "https://medium.com/python-in-plain-english/developing-an-api-in-under-10-minutes-using-django-rest-framework-7171e5be06ee",
-    publication: "Python in Plain English",
+    title: "Do We Even Need if/else?",
+    description: "Exploring cleaner alternatives to conditional statements in JavaScript",
+    date: "Dec 2021",
+    url: "https://dev.to/haseeb1009/do-we-even-need-ifelse-4722",
+    tags: ["javascript", "react", "typescript"],
+    reactions: 50,
   },
   {
-    title: "How I Built CodeChamps.io with ChatGPT as My Coding Companion",
-    description: "Building an interactive programming courses platform with AI assistance",
-    date: "Sep 2024",
-    url: "https://medium.com/stackademic/how-i-built-codechamps-io-with-chatgpt-as-my-coding-companion-38dae7302964",
-    publication: "Stackademic",
+    title: "How to Reuse Component's Props in TypeScript",
+    description: "TypeScript patterns for creating reusable and type-safe React components",
+    date: "Nov 2021",
+    url: "https://dev.to/haseeb1009/how-to-reuse-components-props-in-typescript-51m4",
+    tags: ["typescript", "react"],
+    reactions: 10,
   },
 ];
 
@@ -81,14 +87,14 @@ const Blog = () => {
                   <Calendar className="w-3.5 h-3.5" />
                   {post.date}
                 </span>
-                <span className="px-2 py-0.5 text-xs rounded-full bg-primary/10 text-primary font-medium">
-                  {post.publication}
+                <span className="px-2 py-0.5 text-xs rounded-full bg-accent/10 text-accent font-medium">
+                  ❤️ {post.reactions}
                 </span>
               </div>
 
               {/* Icon */}
-              <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-                <BookOpen className="w-5 h-5 text-accent" />
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                <BookOpen className="w-5 h-5 text-primary" />
               </div>
 
               {/* Content */}
@@ -98,6 +104,18 @@ const Blog = () => {
               <p className="text-sm text-muted-foreground mb-4 line-clamp-2 flex-grow">
                 {post.description}
               </p>
+
+              {/* Tags */}
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                {post.tags.slice(0, 3).map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2 py-0.5 text-xs rounded-md bg-secondary text-secondary-foreground"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
 
               {/* Read more */}
               <div className="flex items-center gap-1 text-sm font-medium text-primary">
@@ -111,12 +129,12 @@ const Blog = () => {
         {/* View all */}
         <div className="text-center mt-12">
           <a
-            href="https://medium.com/@muhammad-haseeb"
+            href="https://dev.to/haseeb1009"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-card border border-border hover:border-primary/50 text-foreground font-medium transition-all hover:elevated-shadow"
           >
-            View all articles on Medium
+            View all articles on DEV.to
             <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>

@@ -32,12 +32,20 @@ const Footer = () => {
               GitHub
             </a>
             <a
-              href="https://medium.com/@muhammad-haseeb"
+              href="https://stackoverflow.com/users/5200984/muhammad-haseeb"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
-              Medium
+              StackOverflow
+            </a>
+            <a
+              href="https://dev.to/haseeb1009"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+            >
+              DEV.to
             </a>
           </div>
         </div>

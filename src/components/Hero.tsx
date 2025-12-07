@@ -1,4 +1,4 @@
-import { ArrowDown, Github, Linkedin, Mail, FileText } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, FileText, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Hero = () => {
@@ -47,6 +47,7 @@ const Hero = () => {
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 rounded-xl bg-secondary/80 backdrop-blur-sm border border-border hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 group"
+              title="LinkedIn"
             >
               <Linkedin className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
             </a>
@@ -55,22 +56,34 @@ const Hero = () => {
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 rounded-xl bg-secondary/80 backdrop-blur-sm border border-border hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 group"
+              title="GitHub"
             >
               <Github className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
             </a>
             <a 
-              href="mailto:haseeb.940@gmail.com"
-              className="p-3 rounded-xl bg-secondary/80 backdrop-blur-sm border border-border hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 group"
-            >
-              <Mail className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-            </a>
-            <a 
-              href="https://medium.com/@muhammad-haseeb" 
+              href="https://stackoverflow.com/users/5200984/muhammad-haseeb" 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 rounded-xl bg-secondary/80 backdrop-blur-sm border border-border hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 group"
+              title="StackOverflow"
+            >
+              <Code2 className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+            </a>
+            <a 
+              href="https://dev.to/haseeb1009" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="p-3 rounded-xl bg-secondary/80 backdrop-blur-sm border border-border hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 group"
+              title="DEV.to"
             >
               <FileText className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+            </a>
+            <a 
+              href="mailto:haseeb.940@gmail.com"
+              className="p-3 rounded-xl bg-secondary/80 backdrop-blur-sm border border-border hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 group"
+              title="Email"
+            >
+              <Mail className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
             </a>
           </div>
 

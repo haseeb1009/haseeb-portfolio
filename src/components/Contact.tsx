@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Send, Linkedin, Github, FileText } from "lucide-react";
+import { Mail, MapPin, Phone, Send, Linkedin, Github, FileText, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -80,6 +80,7 @@ const Contact = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center hover:border-primary/50 hover:bg-primary/10 transition-all group"
+                  title="LinkedIn"
                 >
                   <Linkedin className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                 </a>
@@ -88,14 +89,25 @@ const Contact = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center hover:border-primary/50 hover:bg-primary/10 transition-all group"
+                  title="GitHub"
                 >
                   <Github className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                 </a>
                 <a
-                  href="https://medium.com/@muhammad-haseeb"
+                  href="https://stackoverflow.com/users/5200984/muhammad-haseeb"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center hover:border-primary/50 hover:bg-primary/10 transition-all group"
+                  title="StackOverflow"
+                >
+                  <Code2 className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                </a>
+                <a
+                  href="https://dev.to/haseeb1009"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center hover:border-primary/50 hover:bg-primary/10 transition-all group"
+                  title="DEV.to"
                 >
                   <FileText className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                 </a>
