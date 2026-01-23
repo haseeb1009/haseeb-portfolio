@@ -1,5 +1,3 @@
-import { Heart } from "lucide-react";
-
 const Footer = () => {
   return (
     <footer className="py-8 border-t border-border">
@@ -9,8 +7,6 @@ const Footer = () => {
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <span>© {new Date().getFullYear()}</span>
             <span className="font-semibold gradient-text">Muhammad Haseeb</span>
-            <span>• Built with</span>
-            <Heart className="w-4 h-4 text-primary fill-primary" />
           </div>
 
           {/* Quick links */}

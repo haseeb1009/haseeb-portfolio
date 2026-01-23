@@ -1,9 +1,17 @@
 import { Mail, MapPin, Phone, Send, Linkedin, Github, FileText, Code2 } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { toast } from "@/components/ui/use-toast";
+
+const CONTACT_ENDPOINT =
+  (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ??
+  (import.meta.env.PROD ? "/api/contact" : undefined);
 
 const Contact = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
       {/* Background decoration */}
@@ -121,15 +129,70 @@ const Contact = () => {
             
             <form 
               className="space-y-5"
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
+                if (isSubmitting) return;
+
                 const formData = new FormData(e.currentTarget);
-                const name = formData.get('name');
-                const email = formData.get('email');
-                const message = formData.get('message');
-                window.location.href = `mailto:haseeb.940@gmail.com?subject=Portfolio Contact from ${name}&body=${message}%0A%0AFrom: ${name}%0AEmail: ${email}`;
+                const name = String(formData.get("name") ?? "").trim();
+                const email = String(formData.get("email") ?? "").trim();
+                const message = String(formData.get("message") ?? "").trim();
+                const company = String(formData.get("company") ?? "").trim(); // honeypot
+
+                if (!CONTACT_ENDPOINT) {
+                  toast({
+                    title: "Contact form not configured",
+                    description:
+                      "For local dev, set VITE_CONTACT_ENDPOINT (e.g. Formspree). On Vercel, configure the server env vars so /api/contact can send email.",
+                    variant: "destructive",
+                  });
+                  return;
+                }
+
+                try {
+                  setIsSubmitting(true);
+
+                  const res = await fetch(CONTACT_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                      Accept: "application/json",
+                    },
+                    body: JSON.stringify({ name, email, message, company }),
+                  });
+
+                  if (!res.ok) {
+                    throw new Error(`Request failed (${res.status})`);
+                  }
+
+                  toast({
+                    title: "Message sent",
+                    description: "Thanks — I’ll get back to you soon.",
+                  });
+                  e.currentTarget.reset();
+                } catch (err) {
+                  toast({
+                    title: "Message failed to send",
+                    description:
+                      err instanceof Error ? err.message : "Please try again in a moment.",
+                    variant: "destructive",
+                  });
+                } finally {
+                  setIsSubmitting(false);
+                }
               }}
             >
+              <div>
+                {/* Honeypot (anti-spam). Humans won't see/fill this. */}
+                <input
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
+              </div>
+
               <div>
                 <label htmlFor="name" className="block text-sm font-medium mb-2">
                   Your Name
@@ -175,9 +238,10 @@ const Contact = () => {
                 type="submit"
                 size="lg"
                 className="w-full gradient-bg text-primary-foreground hover:opacity-90 transition-opacity glow"
+                disabled={isSubmitting}
               >
                 <Send className="w-4 h-4 mr-2" />
-                Send Message
+                {isSubmitting ? "Sending..." : "Send Message"}
               </Button>
             </form>
           </div>

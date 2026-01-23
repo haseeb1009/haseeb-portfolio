@@ -1,57 +1,20 @@
 import { ArrowUpRight, BookOpen, Calendar } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { format } from "date-fns";
+import { fetchDevtoArticles } from "@/lib/devto";
+import { Skeleton } from "@/components/ui/skeleton";
 
-const blogPosts = [
-  {
-    title: "How Frontend Engineers Can Make AI Accessible",
-    description: "Building Intuitive Interfaces for AI-Powered Apps",
-    date: "Mar 2024",
-    url: "https://dev.to/haseeb1009/how-frontend-engineers-can-make-ai-accessible-building-intuitive-interfaces-for-ai-powered-apps-1dj7",
-    tags: ["frontend", "webdev", "javascript", "AI"],
-    reactions: 1,
-  },
-  {
-    title: "Best Time to Refactor: Tips for Refactoring a Legacy Code Base",
-    description: "Practical strategies for improving legacy codebases without breaking things",
-    date: "Jun 2024",
-    url: "https://dev.to/haseeb1009/best-time-to-refactor-tips-for-refactoring-a-legacy-code-base-1b51",
-    tags: ["refactoring", "legacy code"],
-    reactions: 4,
-  },
-  {
-    title: "The UseEvent Hook",
-    description: "Deep dive into the useEvent hook and when to use it in React applications",
-    date: "Sep 2022",
-    url: "https://dev.to/haseeb1009/the-useevent-hook-1c8l",
-    tags: ["react", "hooks"],
-    reactions: 20,
-  },
-  {
-    title: "Avoid Ignoring react-hooks/exhaustive-deps Linting Warnings",
-    description: "Why you shouldn't ignore exhaustive-deps warnings and how to fix them properly",
-    date: "Aug 2022",
-    url: "https://dev.to/haseeb1009/avoid-ignoring-react-hooksexhaustive-deps-linting-warnings-244f",
-    tags: ["react", "hooks", "linting"],
-    reactions: 17,
-  },
-  {
-    title: "Do We Even Need if/else?",
-    description: "Exploring cleaner alternatives to conditional statements in JavaScript",
-    date: "Dec 2021",
-    url: "https://dev.to/haseeb1009/do-we-even-need-ifelse-4722",
-    tags: ["javascript", "react", "typescript"],
-    reactions: 50,
-  },
-  {
-    title: "How to Reuse Component's Props in TypeScript",
-    description: "TypeScript patterns for creating reusable and type-safe React components",
-    date: "Nov 2021",
-    url: "https://dev.to/haseeb1009/how-to-reuse-components-props-in-typescript-51m4",
-    tags: ["typescript", "react"],
-    reactions: 10,
-  },
-];
+const DEVTO_USERNAME = import.meta.env.VITE_DEVTO_USERNAME ?? "haseeb1009";
 
 const Blog = () => {
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["devto-articles", DEVTO_USERNAME],
+    queryFn: () => fetchDevtoArticles({ username: DEVTO_USERNAME, perPage: 6 }),
+    staleTime: 1000 * 60 * 60 * 6, // 6 hours
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
+
   return (
     <section id="blog" className="py-24 bg-secondary/30 relative overflow-hidden">
       {/* Background decoration */}
@@ -73,63 +36,114 @@ const Blog = () => {
 
         {/* Blog posts grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {blogPosts.map((post, index) => (
-            <a
-              key={index}
-              href={post.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group p-6 rounded-2xl bg-card border border-border hover:border-primary/30 transition-all duration-300 card-shadow hover:elevated-shadow flex flex-col"
-            >
-              {/* Meta */}
-              <div className="flex items-center justify-between mb-4">
-                <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <Calendar className="w-3.5 h-3.5" />
-                  {post.date}
-                </span>
-                <span className="px-2 py-0.5 text-xs rounded-full bg-accent/10 text-accent font-medium">
-                  ❤️ {post.reactions}
-                </span>
+          {isLoading &&
+            Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="p-6 rounded-2xl bg-card border border-border flex flex-col"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <Skeleton className="h-4 w-20" />
+                  <Skeleton className="h-5 w-12 rounded-full" />
+                </div>
+                <Skeleton className="h-10 w-10 rounded-xl mb-4" />
+                <Skeleton className="h-5 w-4/5 mb-2" />
+                <Skeleton className="h-4 w-full mb-1" />
+                <Skeleton className="h-4 w-5/6 mb-4" />
+                <div className="flex gap-1.5 mb-4">
+                  <Skeleton className="h-5 w-14 rounded-md" />
+                  <Skeleton className="h-5 w-16 rounded-md" />
+                  <Skeleton className="h-5 w-12 rounded-md" />
+                </div>
+                <Skeleton className="h-5 w-28" />
               </div>
+            ))}
 
-              {/* Icon */}
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                <BookOpen className="w-5 h-5 text-primary" />
-              </div>
+          {isError && (
+            <div className="col-span-full text-center text-muted-foreground">
+              Couldn&apos;t load articles right now.{" "}
+              <a
+                href={`https://dev.to/${DEVTO_USERNAME}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                View on DEV.to
+              </a>
+              .
+            </div>
+          )}
 
-              {/* Content */}
-              <h3 className="text-lg font-semibold mb-2 text-foreground group-hover:text-primary transition-colors line-clamp-2">
-                {post.title}
-              </h3>
-              <p className="text-sm text-muted-foreground mb-4 line-clamp-2 flex-grow">
-                {post.description}
-              </p>
+          {!isLoading &&
+            !isError &&
+            (data?.length ? (
+              data.map((post) => {
+                const dateRaw = post.published_at ?? post.created_at;
+                const dateLabel = dateRaw ? format(new Date(dateRaw), "MMM yyyy") : "";
 
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {post.tags.slice(0, 3).map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 text-xs rounded-md bg-secondary text-secondary-foreground"
+                return (
+                  <a
+                    key={post.id}
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group p-6 rounded-2xl bg-card border border-border hover:border-primary/30 transition-all duration-300 card-shadow hover:elevated-shadow flex flex-col"
                   >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
+                    {/* Meta */}
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {dateLabel}
+                      </span>
+                      <span className="px-2 py-0.5 text-xs rounded-full bg-accent/10 text-accent font-medium">
+                        ❤️ {post.positive_reactions_count}
+                      </span>
+                    </div>
 
-              {/* Read more */}
-              <div className="flex items-center gap-1 text-sm font-medium text-primary">
-                Read article
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    {/* Icon */}
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                      <BookOpen className="w-5 h-5 text-primary" />
+                    </div>
+
+                    {/* Content */}
+                    <h3 className="text-lg font-semibold mb-2 text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                      {post.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mb-4 line-clamp-2 flex-grow">
+                      {post.description}
+                    </p>
+
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {post.tag_list.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2 py-0.5 text-xs rounded-md bg-secondary text-secondary-foreground"
+                        >
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Read more */}
+                    <div className="flex items-center gap-1 text-sm font-medium text-primary">
+                      Read article
+                      <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </div>
+                  </a>
+                );
+              })
+            ) : (
+              <div className="col-span-full text-center text-muted-foreground">
+                No articles found.
               </div>
-            </a>
-          ))}
+            ))}
         </div>
 
         {/* View all */}
         <div className="text-center mt-12">
           <a
-            href="https://dev.to/haseeb1009"
+            href={`https://dev.to/${DEVTO_USERNAME}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-card border border-border hover:border-primary/50 text-foreground font-medium transition-all hover:elevated-shadow"
