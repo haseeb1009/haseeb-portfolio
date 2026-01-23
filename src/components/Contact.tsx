@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Send, Linkedin, Github, FileText, Code2 } from "lucide-react";
+import { Mail, MapPin, Send, Linkedin, Github, FileText, Code2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,21 +45,6 @@ const Contact = () => {
                   <p className="text-sm text-muted-foreground">Email</p>
                   <p className="font-medium text-foreground group-hover:text-primary transition-colors">
                     haseeb.940@gmail.com
-                  </p>
-                </div>
-              </a>
-
-              <a 
-                href="tel:+4915216248404"
-                className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/30 transition-all group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5 text-accent" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Phone</p>
-                  <p className="font-medium text-foreground group-hover:text-accent transition-colors">
-                    +49 15216248404
                   </p>
                 </div>
               </a>
