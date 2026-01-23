@@ -14,10 +14,6 @@ const Contact = () => {
 
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full gradient-bg opacity-10 blur-3xl" />
-      <div className="absolute top-0 left-1/4 w-64 h-64 rounded-full bg-accent opacity-5 blur-3xl" />
-
       <div className="container mx-auto px-6 relative z-10">
         {/* Section header */}
         <div className="text-center mb-16">

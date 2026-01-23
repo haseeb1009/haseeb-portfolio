@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useState } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Experience from "@/components/Experience";
@@ -7,8 +8,11 @@ import Projects from "@/components/Projects";
 import Blog from "@/components/Blog";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import CommandMenu from "@/components/CommandMenu";
 
 const Index = () => {
+  const [commandOpen, setCommandOpen] = useState(false);
+
   return (
     <>
       <Helmet>
@@ -24,8 +28,9 @@ const Index = () => {
         <link rel="canonical" href="https://haseeb.dev" />
       </Helmet>
 
-      <div className="min-h-screen bg-background text-foreground dark">
-        <Navigation />
+      <div className="min-h-screen bg-background text-foreground dark terminal-bg">
+        <CommandMenu open={commandOpen} onOpenChange={setCommandOpen} />
+        <Navigation onOpenCommandMenu={() => setCommandOpen(true)} />
         <main>
           <Hero />
           <Experience />

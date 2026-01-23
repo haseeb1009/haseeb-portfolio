@@ -17,9 +17,6 @@ const Blog = () => {
 
   return (
     <section id="blog" className="py-24 bg-secondary/30 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 rounded-full gradient-bg opacity-5 blur-3xl" />
-
       <div className="container mx-auto px-6 relative z-10">
         {/* Section header */}
         <div className="text-center mb-16">

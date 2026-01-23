@@ -2,6 +2,10 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+type Props = {
+  onOpenCommandMenu?: () => void;
+};
+
 const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
@@ -10,7 +14,7 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-const Navigation = () => {
+const Navigation = ({ onOpenCommandMenu }: Props) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -33,7 +37,7 @@ const Navigation = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-sm"
+          ? "bg-background/70 backdrop-blur border-b border-border"
           : "bg-transparent"
       }`}
     >
@@ -42,13 +46,16 @@ const Navigation = () => {
           {/* Logo */}
           <a
             href="#"
-            className="text-xl font-bold gradient-text"
+            className="text-sm md:text-base font-semibold text-foreground"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
-            MH
+            <span className="text-muted-foreground">mh@portfolio</span>
+            <span className="text-muted-foreground">:</span>
+            <span className="text-primary">~</span>
+            <span className="text-muted-foreground">$</span>
           </a>
 
           {/* Desktop navigation */}
@@ -57,7 +64,7 @@ const Navigation = () => {
               <button
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary/50"
+                className="px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-secondary/60"
               >
                 {link.label}
               </button>
@@ -65,13 +72,17 @@ const Navigation = () => {
           </div>
 
           {/* CTA button */}
-          <div className="hidden md:block">
+          <div className="hidden md:flex items-center gap-2">
             <Button
               size="sm"
-              className="gradient-bg text-primary-foreground hover:opacity-90"
-              onClick={() => handleNavClick("#contact")}
+              variant="outline"
+              className="border-border bg-background/40 hover:bg-secondary"
+              onClick={() => onOpenCommandMenu?.()}
             >
-              Hire Me
+              Command <span className="ml-1 text-muted-foreground">⌘K</span>
+            </Button>
+            <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90" onClick={() => handleNavClick("#contact")}>
+              Ping
             </Button>
           </div>
 
@@ -102,10 +113,10 @@ const Navigation = () => {
                 </button>
               ))}
               <Button
-                className="mt-2 gradient-bg text-primary-foreground hover:opacity-90"
+                className="mt-2 bg-primary text-primary-foreground hover:bg-primary/90"
                 onClick={() => handleNavClick("#contact")}
               >
-                Hire Me
+                Ping
               </Button>
             </div>
           </div>
