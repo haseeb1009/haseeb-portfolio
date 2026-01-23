@@ -133,6 +133,25 @@
     box-shadow: var(--shadow-elevated);
   }
 
+  .terminal-caret {
+    display: inline-block;
+    width: 0.55ch;
+    transform: translateY(1px);
+    color: hsl(var(--primary));
+    animation: caret-blink 1s steps(1) infinite;
+  }
+
+  @keyframes caret-blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }

@@ -1,7 +1,43 @@
 import { ArrowDown, Github, Linkedin, Mail, FileText, Code2, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useEffect, useMemo, useState } from "react";
 
 const Hero = () => {
+  const prefersReducedMotion = useMemo(() => {
+    if (typeof window === "undefined") return true;
+    return window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+  }, []);
+
+  const commandFull = "$ whoami";
+  const [commandTyped, setCommandTyped] = useState(prefersReducedMotion ? commandFull : "");
+
+  const techKeywords = useMemo(() => ["React", "Vue.js", "JavaScript", "TypeScript"], []);
+  const [techIdx, setTechIdx] = useState(0);
+  const [techVisible, setTechVisible] = useState(true);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    let i = 0;
+    const t = window.setInterval(() => {
+      i += 1;
+      setCommandTyped(commandFull.slice(0, i));
+      if (i >= commandFull.length) window.clearInterval(t);
+    }, 55);
+    return () => window.clearInterval(t);
+  }, [commandFull, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const interval = window.setInterval(() => {
+      setTechVisible(false);
+      window.setTimeout(() => {
+        setTechIdx((v) => (v + 1) % techKeywords.length);
+        setTechVisible(true);
+      }, 160);
+    }, 1600);
+    return () => window.clearInterval(interval);
+  }, [prefersReducedMotion, techKeywords.length]);
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="container mx-auto px-6 relative z-10 pt-24 md:pt-28">
@@ -34,7 +70,10 @@ const Hero = () => {
 
             <div className="p-6 md:p-10">
               <h1 className="text-2xl md:text-3xl font-semibold text-foreground mb-6">
-                <span className="text-muted-foreground">$</span> whoami
+                <span className="text-muted-foreground">{commandTyped}</span>
+                <span className="terminal-caret" aria-hidden="true">
+                  █
+                </span>
               </h1>
 
               <pre className="whitespace-pre-wrap text-sm md:text-base leading-relaxed text-muted-foreground">
@@ -43,9 +82,14 @@ const Hero = () => {
                 Berlin, Germany{"\n"}
                 {"\n"}
                 7+ years building performant UIs with{" "}
-                <span className="text-foreground">React</span>,{" "}
-                <span className="text-foreground">TypeScript</span>,{" "}
-                <span className="text-foreground">Vue.js</span>.
+                <span
+                  className={`text-foreground inline-block transition-opacity duration-200 ${
+                    prefersReducedMotion || techVisible ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  {prefersReducedMotion ? "React" : techKeywords[techIdx]}
+                </span>
+                .
               </pre>
 
               <div className="mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">

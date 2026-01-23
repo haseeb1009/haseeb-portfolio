@@ -1,4 +1,6 @@
 import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const experiences = [
   {
@@ -51,6 +53,14 @@ const experiences = [
 ];
 
 const Experience = () => {
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const selected = experiences[selectedIdx];
+
+  const ids = useMemo(
+    () => experiences.map((e) => e.company.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")),
+    [],
+  );
+
   return (
     <section id="experience" className="py-24 relative">
       <div className="container mx-auto px-6">
@@ -67,77 +77,131 @@ const Experience = () => {
           </p>
         </div>
 
-        {/* Timeline */}
-        <div className="max-w-4xl mx-auto relative">
-          {/* Vertical line */}
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary/50 via-primary/20 to-transparent" />
+        {/* Clickable timeline (desktop) */}
+        <div className="hidden md:block max-w-6xl mx-auto">
+          <div className="grid grid-cols-12 gap-8">
+            {/* Selector */}
+            <div className="col-span-5">
+              <div className="rounded-2xl border border-border bg-card/60 card-shadow overflow-hidden">
+                <div className="border-b border-border px-6 py-4 text-xs text-muted-foreground">
+                  <span className="text-foreground">$</span> select experience
+                </div>
 
-          {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className={`relative flex flex-col md:flex-row gap-8 mb-12 ${
-                index % 2 === 0 ? "md:flex-row-reverse" : ""
-              }`}
-            >
-              {/* Timeline dot */}
-              <div className="absolute left-0 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full gradient-bg glow z-10" />
+                <div className="divide-y divide-border">
+                  {experiences.map((exp, idx) => {
+                    const active = idx === selectedIdx;
+                    return (
+                      <button
+                        key={exp.company}
+                        type="button"
+                        onClick={() => setSelectedIdx(idx)}
+                        className={`w-full text-left px-6 py-4 transition-colors ${
+                          active ? "bg-secondary/60" : "hover:bg-secondary/40"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <div>
+                            <div className="text-sm font-semibold text-foreground">{exp.company}</div>
+                            <div className="text-xs text-muted-foreground">{exp.role}</div>
+                          </div>
+                          <div className="text-xs text-muted-foreground">{exp.period}</div>
+                        </div>
 
-              {/* Content card */}
-              <div className={`md:w-1/2 ${index % 2 === 0 ? "md:pl-12" : "md:pr-12 md:text-right"} pl-8 md:pl-0`}>
-                <div className="group p-6 rounded-2xl bg-card border border-border hover:border-primary/30 transition-all duration-300 card-shadow hover:elevated-shadow">
-                  {/* Company & Role */}
-                  <div className={`flex items-start gap-3 mb-4 ${index % 2 === 0 ? "" : "md:flex-row-reverse"}`}>
+                        <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+                          <span className={`inline-block h-2 w-2 rounded-full ${active ? "bg-primary" : "bg-border"}`} />
+                          <span>{exp.location}</span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Detail */}
+            <div className="col-span-7">
+              <div key={selected.company} className="rounded-2xl border border-border bg-card/60 card-shadow overflow-hidden animate-fade-in">
+                <div className="border-b border-border px-6 py-4 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
                     <div className="p-2 rounded-xl bg-primary/10 shrink-0">
                       <Briefcase className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
-                        {exp.role}
-                      </h3>
-                      <p className="text-primary font-medium">{exp.company}</p>
+                      <div className="text-sm font-semibold text-foreground">{selected.role}</div>
+                      <div className="text-xs text-muted-foreground">{selected.company}</div>
                     </div>
                   </div>
 
-                  {/* Meta info */}
-                  <div className={`flex flex-wrap gap-4 mb-4 text-sm text-muted-foreground ${index % 2 === 0 ? "" : "md:justify-end"}`}>
-                    <span className="flex items-center gap-1">
+                  <div className="text-xs text-muted-foreground flex items-center gap-3">
+                    <span className="inline-flex items-center gap-1">
                       <Calendar className="w-4 h-4" />
-                      {exp.period}
+                      {selected.period}
                     </span>
-                    <span className="flex items-center gap-1">
+                    <span className="inline-flex items-center gap-1">
                       <MapPin className="w-4 h-4" />
-                      {exp.location}
+                      {selected.location}
                     </span>
                   </div>
+                </div>
 
-                  {/* Description */}
-                  <ul className={`space-y-2 mb-4 ${index % 2 === 0 ? "" : "md:text-left"}`}>
-                    {exp.description.map((item, i) => (
+                <div className="px-6 py-6">
+                  <ul className="space-y-2 mb-5">
+                    {selected.description.map((item, i) => (
                       <li key={i} className="text-muted-foreground text-sm flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                        {item}
+                        <span className="text-primary mt-0.5">-</span>
+                        <span>{item}</span>
                       </li>
                     ))}
                   </ul>
 
-                  {/* Tech stack */}
-                  <div className={`flex flex-wrap gap-2 ${index % 2 === 0 ? "" : "md:justify-end"}`}>
-                    {exp.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 text-xs rounded-md bg-secondary text-secondary-foreground font-medium"
-                      >
+                  <div className="flex flex-wrap gap-2">
+                    {selected.techStack.map((tech) => (
+                      <span key={tech} className="px-2.5 py-1 text-xs rounded-md bg-secondary text-secondary-foreground font-medium">
                         {tech}
                       </span>
                     ))}
                   </div>
                 </div>
               </div>
-
-              {/* Empty space for alternating layout */}
-              <div className="hidden md:block md:w-1/2" />
             </div>
-          ))}
+          </div>
+        </div>
+
+        {/* Expand/collapse (mobile) */}
+        <div className="md:hidden max-w-3xl mx-auto">
+          <Accordion type="single" collapsible defaultValue={ids[0]}>
+            {experiences.map((exp, idx) => (
+              <AccordionItem key={exp.company} value={ids[idx]} className="border-border">
+                <AccordionTrigger className="px-2">
+                  <div className="flex flex-col text-left">
+                    <span className="text-sm font-semibold text-foreground">{exp.company}</span>
+                    <span className="text-xs text-muted-foreground">{exp.role} • {exp.period}</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="px-2">
+                  <div className="text-xs text-muted-foreground mb-4 flex items-center gap-2">
+                    <MapPin className="w-4 h-4" />
+                    {exp.location}
+                  </div>
+                  <ul className="space-y-2 mb-4">
+                    {exp.description.map((item, i) => (
+                      <li key={i} className="text-muted-foreground text-sm flex items-start gap-2">
+                        <span className="text-primary mt-0.5">-</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-2">
+                    {exp.techStack.map((tech) => (
+                      <span key={tech} className="px-2.5 py-1 text-xs rounded-md bg-secondary text-secondary-foreground font-medium">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </div>
     </section>
