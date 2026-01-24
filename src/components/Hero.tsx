@@ -72,7 +72,7 @@ const Hero = () => {
               <h1 className="text-2xl md:text-3xl font-semibold text-foreground mb-6">
                 <span className="text-muted-foreground">{commandTyped}</span>
                 <span className="terminal-caret" aria-hidden="true">
-                  █
+                  ▌
                 </span>
               </h1>
 
@@ -89,7 +89,8 @@ const Hero = () => {
                 >
                   {prefersReducedMotion ? "React" : techKeywords[techIdx]}
                 </span>
-                .
+                {"\n"}
+                I help teams turn complex product ideas into performant, well-typed user interfaces that scale in the real world.
               </pre>
 
               <div className="mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">

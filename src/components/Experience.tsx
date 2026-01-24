@@ -1,10 +1,11 @@
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { Briefcase, Calendar, ExternalLink, MapPin } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const experiences = [
   {
     company: "Aleph Alpha GmbH",
+    companyUrl: "https://www.linkedin.com/company/aleph-alpha/posts/?feedView=all",
     role: "Frontend Engineer",
     location: "Germany",
     period: "Jan 2017 – Present",
@@ -17,6 +18,7 @@ const experiences = [
   },
   {
     company: "Emumba Pvt Ltd",
+    companyUrl: "https://www.linkedin.com/company/emumba/posts/?feedView=all",
     role: "Senior Frontend Developer",
     location: "USA (Remote)",
     period: "Aug 2018 – Dec 2024",
@@ -29,6 +31,7 @@ const experiences = [
   },
   {
     company: "Aera Technology",
+    companyUrl: "https://www.linkedin.com/company/aera-technology/posts/?feedView=all",
     role: "Senior Frontend Developer",
     location: "Romania",
     period: "Jan 2020 – May 2024",
@@ -41,6 +44,7 @@ const experiences = [
   },
   {
     company: "9D Technologies",
+    companyUrl: "https://www.linkedin.com/company/9d-technologies/",
     role: "Software Engineer",
     location: "Pakistan",
     period: "Mar 2017 – Mar 2018",
@@ -101,7 +105,20 @@ const Experience = () => {
                       >
                         <div className="flex items-start justify-between gap-4">
                           <div>
-                            <div className="text-sm font-semibold text-foreground">{exp.company}</div>
+                            <div className="flex items-center gap-2">
+                              <div className="text-sm font-semibold text-foreground">{exp.company}</div>
+                              <a
+                                href={exp.companyUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center text-muted-foreground hover:text-foreground"
+                                onClick={(e) => e.stopPropagation()}
+                                aria-label={`Open ${exp.company} on LinkedIn`}
+                                title="Open on LinkedIn"
+                              >
+                                <ExternalLink className="h-4 w-4" />
+                              </a>
+                            </div>
                             <div className="text-xs text-muted-foreground">{exp.role}</div>
                           </div>
                           <div className="text-xs text-muted-foreground">{exp.period}</div>
@@ -128,7 +145,15 @@ const Experience = () => {
                     </div>
                     <div>
                       <div className="text-sm font-semibold text-foreground">{selected.role}</div>
-                      <div className="text-xs text-muted-foreground">{selected.company}</div>
+                      <a
+                        href={selected.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"
+                      >
+                        {selected.company}
+                        <ExternalLink className="h-4 w-4" />
+                      </a>
                     </div>
                   </div>
 
@@ -179,6 +204,14 @@ const Experience = () => {
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="px-2">
+                  <a
+                    href={exp.companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground mb-3"
+                  >
+                    {exp.company} <ExternalLink className="h-4 w-4" />
+                  </a>
                   <div className="text-xs text-muted-foreground mb-4 flex items-center gap-2">
                     <MapPin className="w-4 h-4" />
                     {exp.location}

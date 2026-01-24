@@ -135,7 +135,7 @@
 
   .terminal-caret {
     display: inline-block;
-    width: 0.55ch;
+    width: 0.4ch;
     transform: translateY(1px);
     color: hsl(var(--primary));
     animation: caret-blink 1s steps(1) infinite;

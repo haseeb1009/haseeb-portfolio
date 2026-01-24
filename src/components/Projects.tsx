@@ -1,4 +1,4 @@
-import { ExternalLink, Github, Map, Wallet, Building2 } from "lucide-react";
+import { Map, Wallet, Building2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -9,9 +9,6 @@ const projects = [
     icon: Map,
     techStack: ["React", "Mapbox GL", "WebSockets", "SVG Animations"],
     highlights: ["Real-time data", "Heatmap visualization", "Live coordinates"],
-    links: [
-      { label: "Case study", icon: ExternalLink, href: "#" },
-    ],
   },
   {
     title: "Fetch.ai Wallet",
@@ -19,9 +16,6 @@ const projects = [
     icon: Wallet,
     techStack: ["Electron.js", "React", "TypeScript", "Crypto APIs"],
     highlights: ["Secure transactions", "Real-time balances", "Token swapping"],
-    links: [
-      { label: "GitHub", icon: Github, href: "https://github.com/haseeb1009" },
-    ],
   },
   {
     title: "ETL Application",
@@ -29,9 +23,6 @@ const projects = [
     icon: Building2,
     techStack: ["React", "Micro Frontends", "Ag-grid", "Redux Toolkit"],
     highlights: ["30% performance boost", "Micro frontends", "Large data handling"],
-    links: [
-      { label: "Details", icon: ExternalLink, href: "#" },
-    ],
   },
 ];
 
@@ -115,24 +106,6 @@ const Projects = () => {
                       <div className="text-xs text-muted-foreground">{selected.description}</div>
                     </div>
                   </div>
-
-                  <div className="flex items-center gap-2">
-                    {selected.links.map((l) => {
-                      const LIcon = l.icon;
-                      return (
-                        <a
-                          key={l.label}
-                          href={l.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-md border border-border bg-background/30 px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
-                        >
-                          <LIcon className="h-4 w-4" />
-                          {l.label}
-                        </a>
-                      );
-                    })}
-                  </div>
                 </div>
 
                 <div className="px-6 py-6">
@@ -195,23 +168,6 @@ const Projects = () => {
                           {t}
                         </span>
                       ))}
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {project.links.map((l) => {
-                        const LIcon = l.icon;
-                        return (
-                          <a
-                            key={l.label}
-                            href={l.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-md border border-border bg-background/30 px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
-                          >
-                            <LIcon className="h-4 w-4" />
-                            {l.label}
-                          </a>
-                        );
-                      })}
                     </div>
                   </AccordionContent>
                 </AccordionItem>
