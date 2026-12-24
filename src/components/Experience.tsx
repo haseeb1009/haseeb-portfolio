@@ -8,7 +8,7 @@ const experiences = [
     companyUrl: "https://www.linkedin.com/company/aleph-alpha/posts/?feedView=all",
     role: "Frontend Engineer",
     location: "Germany",
-    period: "Jan 2017 – Present",
+    period: "Jan 2025 – Present",
     description: [
       "Build responsive, high-performance frontend applications using Vue.js, TypeScript, and Tailwind CSS",
       "Collaborate with AI researchers and backend engineers to integrate frontend with AI models and APIs",
