@@ -99,26 +99,14 @@ const Experience = () => {
                         key={exp.company}
                         type="button"
                         onClick={() => setSelectedIdx(idx)}
+                        aria-pressed={active}
                         className={`w-full text-left px-6 py-4 transition-colors ${
                           active ? "bg-secondary/60" : "hover:bg-secondary/40"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-4">
                           <div>
-                            <div className="flex items-center gap-2">
-                              <div className="text-sm font-semibold text-foreground">{exp.company}</div>
-                              <a
-                                href={exp.companyUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center text-muted-foreground hover:text-foreground"
-                                onClick={(e) => e.stopPropagation()}
-                                aria-label={`Open ${exp.company} on LinkedIn`}
-                                title="Open on LinkedIn"
-                              >
-                                <ExternalLink className="h-4 w-4" />
-                              </a>
-                            </div>
+                            <div className="text-sm font-semibold text-foreground">{exp.company}</div>
                             <div className="text-xs text-muted-foreground">{exp.role}</div>
                           </div>
                           <div className="text-xs text-muted-foreground">{exp.period}</div>

@@ -156,6 +156,7 @@ const Skills = () => {
                             </div>
                             <Progress
                               value={inView ? skill.level : 0}
+                              aria-label={`${skill.name} proficiency`}
                               className="h-2 bg-secondary/60"
                             />
                           </div>

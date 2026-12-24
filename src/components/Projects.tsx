@@ -70,6 +70,7 @@ const Projects = () => {
                         key={project.title}
                         type="button"
                         onClick={() => setSelectedIdx(idx)}
+                        aria-pressed={active}
                         className={`w-full text-left px-6 py-4 transition-colors ${
                           active ? "bg-secondary/60" : "hover:bg-secondary/40"
                         }`}

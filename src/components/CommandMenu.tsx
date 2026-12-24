@@ -35,7 +35,7 @@ export default function CommandMenu({ open, onOpenChange }: Props) {
               scrollToId("experience");
             }}
           >
-            Go to Experience <CommandShortcut>G E</CommandShortcut>
+            Go to Experience
           </CommandItem>
           <CommandItem
             onSelect={() => {
@@ -43,7 +43,7 @@ export default function CommandMenu({ open, onOpenChange }: Props) {
               scrollToId("skills");
             }}
           >
-            Go to Skills <CommandShortcut>G S</CommandShortcut>
+            Go to Skills
           </CommandItem>
           <CommandItem
             onSelect={() => {
@@ -51,7 +51,7 @@ export default function CommandMenu({ open, onOpenChange }: Props) {
               scrollToId("projects");
             }}
           >
-            Go to Projects <CommandShortcut>G P</CommandShortcut>
+            Go to Projects
           </CommandItem>
           <CommandItem
             onSelect={() => {
@@ -59,7 +59,7 @@ export default function CommandMenu({ open, onOpenChange }: Props) {
               scrollToId("blog");
             }}
           >
-            Go to Blog <CommandShortcut>G B</CommandShortcut>
+            Go to Blog
           </CommandItem>
           <CommandItem
             onSelect={() => {
@@ -67,7 +67,7 @@ export default function CommandMenu({ open, onOpenChange }: Props) {
               scrollToId("contact");
             }}
           >
-            Go to Contact <CommandShortcut>G C</CommandShortcut>
+            Go to Contact
           </CommandItem>
         </CommandGroup>
 

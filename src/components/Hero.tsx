@@ -69,15 +69,16 @@ const Hero = () => {
             </div>
 
             <div className="p-6 md:p-10">
-              <h1 className="text-2xl md:text-3xl font-semibold text-foreground mb-6">
+              <p className="text-2xl md:text-3xl font-semibold text-foreground mb-6">
                 <span className="text-muted-foreground">{commandTyped}</span>
                 <span className="terminal-caret" aria-hidden="true">
                   ▌
                 </span>
-              </h1>
+              </p>
+
+              <h1 className="text-sm md:text-base leading-relaxed text-primary">Muhammad Haseeb</h1>
 
               <pre className="whitespace-pre-wrap text-sm md:text-base leading-relaxed text-muted-foreground">
-                <span className="text-primary">Muhammad Haseeb</span>{"\n"}
                 Senior Frontend Engineer{"\n"}
                 Berlin, Germany{"\n"}
                 {"\n"}
@@ -110,7 +111,7 @@ const Hero = () => {
                   </Button>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <a
                     href="https://github.com/haseeb1009"
                     target="_blank"

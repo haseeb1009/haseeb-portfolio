@@ -70,6 +70,7 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center hover:border-primary/50 hover:bg-primary/10 transition-all group"
                   title="LinkedIn"
+                  aria-label="LinkedIn"
                 >
                   <Linkedin className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                 </a>
@@ -79,6 +80,7 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center hover:border-primary/50 hover:bg-primary/10 transition-all group"
                   title="GitHub"
+                  aria-label="GitHub"
                 >
                   <Github className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                 </a>
@@ -88,6 +90,7 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center hover:border-primary/50 hover:bg-primary/10 transition-all group"
                   title="StackOverflow"
+                  aria-label="StackOverflow"
                 >
                   <Code2 className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                 </a>
@@ -97,6 +100,7 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center hover:border-primary/50 hover:bg-primary/10 transition-all group"
                   title="DEV.to"
+                  aria-label="DEV.to"
                 >
                   <FileText className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                 </a>
@@ -114,7 +118,9 @@ const Contact = () => {
                 e.preventDefault();
                 if (isSubmitting) return;
 
-                const formData = new FormData(e.currentTarget);
+                // React clears e.currentTarget after the handler yields, so keep a reference.
+                const form = e.currentTarget;
+                const formData = new FormData(form);
                 const name = String(formData.get("name") ?? "").trim();
                 const email = String(formData.get("email") ?? "").trim();
                 const message = String(formData.get("message") ?? "").trim();
@@ -143,14 +149,18 @@ const Contact = () => {
                   });
 
                   if (!res.ok) {
-                    throw new Error(`Request failed (${res.status})`);
+                    throw new Error(
+                      res.status === 429
+                        ? "Too many messages. Please try again in a few minutes."
+                        : "Please try again in a moment, or email me directly.",
+                    );
                   }
 
                   toast({
                     title: "Message sent",
                     description: "Thanks — I’ll get back to you soon.",
                   });
-                  e.currentTarget.reset();
+                  form.reset();
                 } catch (err) {
                   toast({
                     title: "Message failed to send",
@@ -182,6 +192,7 @@ const Contact = () => {
                   id="name"
                   name="name"
                   placeholder="John Doe"
+                  maxLength={100}
                   className="bg-secondary/50 border-border focus:border-primary"
                   required
                 />
@@ -196,6 +207,7 @@ const Contact = () => {
                   name="email"
                   type="email"
                   placeholder="john@example.com"
+                  maxLength={254}
                   className="bg-secondary/50 border-border focus:border-primary"
                   required
                 />
@@ -210,6 +222,7 @@ const Contact = () => {
                   name="message"
                   placeholder="Tell me about your project..."
                   rows={5}
+                  maxLength={5000}
                   className="bg-secondary/50 border-border focus:border-primary resize-none"
                   required
                 />

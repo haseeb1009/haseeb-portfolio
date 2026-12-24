@@ -5,15 +5,15 @@ Personal portfolio website for **Muhammad Haseeb**, built with **Vite + React + 
 ## Local development
 
 ```sh
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ## Build
 
 ```sh
-npm run build
-npm run preview
+pnpm build
+pnpm preview
 ```
 
 ## Contact form (no email client)
@@ -30,7 +30,7 @@ This project can submit the contact form directly from the website (no `mailto:`
 
 - **Option B (no backend): Formspree**
   - Create a form in Formspree and copy your endpoint URL (looks like `https://formspree.io/f/<id>`).
-  - Create a local `.env` file:
+  - Copy `.env.example` to `.env` (git-ignored, never commit it) and set:
 
 ```sh
 VITE_CONTACT_ENDPOINT=https://formspree.io/f/<your-id>

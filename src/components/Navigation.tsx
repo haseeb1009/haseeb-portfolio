@@ -90,6 +90,9 @@ const Navigation = ({ onOpenCommandMenu }: Props) => {
           <button
             className="md:hidden p-2 rounded-lg hover:bg-secondary/50 transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            type="button"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? (
               <X className="w-6 h-6" />
