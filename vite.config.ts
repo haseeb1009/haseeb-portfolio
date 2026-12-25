@@ -9,6 +9,8 @@ export default defineConfig({
     port: 8080,
   },
   plugins: [react()],
+  // Bundle dependencies into the pre-render build to avoid CommonJS/ESM import issues.
+  ssr: { noExternal: true },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

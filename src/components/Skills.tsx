@@ -146,7 +146,7 @@ const Skills = () => {
                       </div>
                     </AccordionTrigger>
 
-                    <AccordionContent className="px-6 pb-6">
+                    <AccordionContent forceMount className="px-6 pb-6">
                       <div className="space-y-4">
                         {category.skills.slice(0, 4).map((skill) => (
                           <div key={skill.name} className="space-y-2">

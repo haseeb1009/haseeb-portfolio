@@ -58,7 +58,6 @@ const experiences = [
 
 const Experience = () => {
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const selected = experiences[selectedIdx];
 
   const ids = useMemo(
     () => experiences.map((e) => e.company.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")),
@@ -125,57 +124,60 @@ const Experience = () => {
 
             {/* Detail */}
             <div className="col-span-7">
-              <div key={selected.company} className="rounded-2xl border border-border bg-card/60 card-shadow overflow-hidden animate-fade-in">
-                <div className="border-b border-border px-6 py-4 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-xl bg-primary/10 shrink-0">
-                      <Briefcase className="w-5 h-5 text-primary" />
+              {/* All panels stay in the DOM so crawlers can read them. */}
+              {experiences.map((exp, idx) => (
+                <div key={exp.company} hidden={idx !== selectedIdx} className="rounded-2xl border border-border bg-card/60 card-shadow overflow-hidden animate-fade-in">
+                  <div className="border-b border-border px-6 py-4 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 rounded-xl bg-primary/10 shrink-0">
+                        <Briefcase className="w-5 h-5 text-primary" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold text-foreground">{exp.role}</div>
+                        <a
+                          href={exp.companyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"
+                        >
+                          {exp.company}
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      </div>
                     </div>
-                    <div>
-                      <div className="text-sm font-semibold text-foreground">{selected.role}</div>
-                      <a
-                        href={selected.companyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"
-                      >
-                        {selected.company}
-                        <ExternalLink className="h-4 w-4" />
-                      </a>
-                    </div>
-                  </div>
 
-                  <div className="text-xs text-muted-foreground flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-4 h-4" />
-                      {selected.period}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-4 h-4" />
-                      {selected.location}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="px-6 py-6">
-                  <ul className="space-y-2 mb-5">
-                    {selected.description.map((item, i) => (
-                      <li key={i} className="text-muted-foreground text-sm flex items-start gap-2">
-                        <span className="text-primary mt-0.5">-</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap gap-2">
-                    {selected.techStack.map((tech) => (
-                      <span key={tech} className="px-2.5 py-1 text-xs rounded-md bg-secondary text-secondary-foreground font-medium">
-                        {tech}
+                    <div className="text-xs text-muted-foreground flex items-center gap-3">
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-4 h-4" />
+                        {exp.period}
                       </span>
-                    ))}
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="w-4 h-4" />
+                        {exp.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="px-6 py-6">
+                    <ul className="space-y-2 mb-5">
+                      {exp.description.map((item, i) => (
+                        <li key={i} className="text-muted-foreground text-sm flex items-start gap-2">
+                          <span className="text-primary mt-0.5">-</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap gap-2">
+                      {exp.techStack.map((tech) => (
+                        <span key={tech} className="px-2.5 py-1 text-xs rounded-md bg-secondary text-secondary-foreground font-medium">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>

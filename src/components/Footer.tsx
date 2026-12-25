@@ -5,7 +5,7 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Logo & copyright */}
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span>© {new Date().getFullYear()}</span>
+            <span suppressHydrationWarning>© {new Date().getFullYear()}</span>
             <span className="font-semibold gradient-text">Muhammad Haseeb</span>
           </div>
 

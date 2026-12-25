@@ -3,20 +3,27 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useMemo, useState } from "react";
 
 const Hero = () => {
-  const prefersReducedMotion = useMemo(() => {
-    if (typeof window === "undefined") return true;
-    return window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
-  }, []);
+  // Starts false so the first client render matches the pre-rendered HTML.
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const commandFull = "$ whoami";
-  const [commandTyped, setCommandTyped] = useState(prefersReducedMotion ? commandFull : "");
+  const [commandTyped, setCommandTyped] = useState("");
 
   const techKeywords = useMemo(() => ["React", "Vue.js", "JavaScript", "TypeScript"], []);
   const [techIdx, setTechIdx] = useState(0);
   const [techVisible, setTechVisible] = useState(true);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
+      setPrefersReducedMotion(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setCommandTyped(commandFull);
+      return;
+    }
     let i = 0;
     const t = window.setInterval(() => {
       i += 1;
@@ -76,10 +83,12 @@ const Hero = () => {
                 </span>
               </p>
 
-              <h1 className="text-sm md:text-base leading-relaxed text-primary">Muhammad Haseeb</h1>
+              <h1 className="text-sm md:text-base leading-relaxed text-primary">
+                Muhammad Haseeb{" "}
+                <span className="block text-muted-foreground">Senior Frontend Engineer</span>
+              </h1>
 
               <pre className="whitespace-pre-wrap text-sm md:text-base leading-relaxed text-muted-foreground">
-                Senior Frontend Engineer{"\n"}
                 Berlin, Germany{"\n"}
                 {"\n"}
                 7+ years building performant UIs with{" "}

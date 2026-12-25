@@ -28,7 +28,6 @@ const projects = [
 
 const Projects = () => {
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const selected = projects[selectedIdx];
 
   const ids = useMemo(
     () => projects.map((p) => p.title.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")),
@@ -96,43 +95,46 @@ const Projects = () => {
 
             {/* Detail */}
             <div className="col-span-7">
-              <div key={selected.title} className="rounded-2xl border border-border bg-card/60 card-shadow overflow-hidden animate-fade-in">
-                <div className="border-b border-border px-6 py-4 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="rounded-md border border-border bg-background/30 p-2">
-                      <selected.icon className="h-5 w-5 text-primary" />
+              {/* All panels stay in the DOM so crawlers can read them. */}
+              {projects.map((project, idx) => (
+                <div key={project.title} hidden={idx !== selectedIdx} className="rounded-2xl border border-border bg-card/60 card-shadow overflow-hidden animate-fade-in">
+                  <div className="border-b border-border px-6 py-4 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="rounded-md border border-border bg-background/30 p-2">
+                        <project.icon className="h-5 w-5 text-primary" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold text-foreground">{project.title}</div>
+                        <div className="text-xs text-muted-foreground">{project.description}</div>
+                      </div>
                     </div>
+                  </div>
+
+                  <div className="px-6 py-6">
+                    <div className="mb-5">
+                      <div className="text-xs text-muted-foreground mb-2">$ highlights</div>
+                      <div className="flex flex-wrap gap-2">
+                        {project.highlights.map((highlight) => (
+                          <span key={highlight} className="px-2.5 py-1 text-xs rounded-md bg-secondary text-secondary-foreground font-medium">
+                            {highlight}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
                     <div>
-                      <div className="text-sm font-semibold text-foreground">{selected.title}</div>
-                      <div className="text-xs text-muted-foreground">{selected.description}</div>
+                      <div className="text-xs text-muted-foreground mb-2">$ tech</div>
+                      <div className="flex flex-wrap gap-2">
+                        {project.techStack.map((tech) => (
+                          <span key={tech} className="px-2.5 py-1 text-xs rounded-md bg-secondary text-secondary-foreground font-medium">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
-
-                <div className="px-6 py-6">
-                  <div className="mb-5">
-                    <div className="text-xs text-muted-foreground mb-2">$ highlights</div>
-                    <div className="flex flex-wrap gap-2">
-                      {selected.highlights.map((highlight) => (
-                        <span key={highlight} className="px-2.5 py-1 text-xs rounded-md bg-secondary text-secondary-foreground font-medium">
-                          {highlight}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="text-xs text-muted-foreground mb-2">$ tech</div>
-                    <div className="flex flex-wrap gap-2">
-                      {selected.techStack.map((tech) => (
-                        <span key={tech} className="px-2.5 py-1 text-xs rounded-md bg-secondary text-secondary-foreground font-medium">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
