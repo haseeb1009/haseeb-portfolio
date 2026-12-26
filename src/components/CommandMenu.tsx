@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/ui/command";
 
 type Props = {
@@ -6,11 +6,26 @@ type Props = {
   onOpenChange: (open: boolean) => void;
 };
 
-function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+function goToSection(id: string) {
+  const hash = `#${id}`;
+  if (window.location.hash !== hash) {
+    window.location.hash = hash; // the browser scrolls to and focuses the section
+    return;
+  }
+  const section = document.getElementById(id);
+  section?.scrollIntoView();
+  section?.focus({ preventScroll: true });
 }
 
 export default function CommandMenu({ open, onOpenChange }: Props) {
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const targetSectionRef = useRef<string | null>(null);
+
+  const goTo = (id: string) => {
+    targetSectionRef.current = id;
+    onOpenChange(false);
+  };
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
@@ -23,7 +38,20 @@ export default function CommandMenu({ open, onOpenChange }: Props) {
   }, [open, onOpenChange]);
 
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
+    <CommandDialog
+      title="Command menu"
+      open={open}
+      onOpenChange={onOpenChange}
+      onOpenAutoFocus={() => {
+        previousFocusRef.current = document.activeElement as HTMLElement | null;
+        targetSectionRef.current = null;
+      }}
+      onCloseAutoFocus={() => {
+        // Go to the chosen section, or put focus back where it was.
+        if (targetSectionRef.current) goToSection(targetSectionRef.current);
+        else previousFocusRef.current?.focus();
+      }}
+    >
       <CommandInput placeholder="Type a command or search…" />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
@@ -31,40 +59,35 @@ export default function CommandMenu({ open, onOpenChange }: Props) {
         <CommandGroup heading="Navigate">
           <CommandItem
             onSelect={() => {
-              onOpenChange(false);
-              scrollToId("experience");
+              goTo("experience");
             }}
           >
             Go to Experience
           </CommandItem>
           <CommandItem
             onSelect={() => {
-              onOpenChange(false);
-              scrollToId("skills");
+              goTo("skills");
             }}
           >
             Go to Skills
           </CommandItem>
           <CommandItem
             onSelect={() => {
-              onOpenChange(false);
-              scrollToId("projects");
+              goTo("projects");
             }}
           >
             Go to Projects
           </CommandItem>
           <CommandItem
             onSelect={() => {
-              onOpenChange(false);
-              scrollToId("blog");
+              goTo("blog");
             }}
           >
             Go to Blog
           </CommandItem>
           <CommandItem
             onSelect={() => {
-              onOpenChange(false);
-              scrollToId("contact");
+              goTo("contact");
             }}
           >
             Go to Contact

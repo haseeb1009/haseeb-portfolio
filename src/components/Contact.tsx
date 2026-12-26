@@ -13,7 +13,7 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
+    <section id="contact" tabIndex={-1} className="focus:outline-none py-24 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         {/* Section header */}
         <div className="text-center mb-16">
@@ -191,9 +191,10 @@ const Contact = () => {
                 <Input
                   id="name"
                   name="name"
+                  autoComplete="name"
                   placeholder="John Doe"
                   maxLength={100}
-                  className="bg-secondary/50 border-border focus:border-primary"
+                  className="h-11 md:h-10 bg-secondary/50 border-input focus:border-primary"
                   required
                 />
               </div>
@@ -206,9 +207,10 @@ const Contact = () => {
                   id="email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   placeholder="john@example.com"
                   maxLength={254}
-                  className="bg-secondary/50 border-border focus:border-primary"
+                  className="h-11 md:h-10 bg-secondary/50 border-input focus:border-primary"
                   required
                 />
               </div>
@@ -223,7 +225,7 @@ const Contact = () => {
                   placeholder="Tell me about your project..."
                   rows={5}
                   maxLength={5000}
-                  className="bg-secondary/50 border-border focus:border-primary resize-none"
+                  className="text-base md:text-sm bg-secondary/50 border-input focus:border-primary resize-none"
                   required
                 />
               </div>

@@ -35,7 +35,7 @@ const Projects = () => {
   );
 
   return (
-    <section id="projects" className="py-24 relative">
+    <section id="projects" tabIndex={-1} className="py-24 relative focus:outline-none">
       <div className="container mx-auto px-6">
         {/* Section header */}
         <div className="text-center mb-16">
@@ -84,7 +84,7 @@ const Projects = () => {
                               <div className="text-xs text-muted-foreground line-clamp-1">{project.description}</div>
                             </div>
                           </div>
-                          <span className={`inline-block h-2 w-2 rounded-full ${active ? "bg-primary" : "bg-border"}`} />
+                          <span className={`inline-block h-2 w-2 shrink-0 rounded-full ${active ? "bg-primary" : "bg-border"}`} />
                         </div>
                       </button>
                     );
@@ -146,18 +146,23 @@ const Projects = () => {
               const Icon = project.icon;
               return (
                 <AccordionItem key={project.title} value={ids[idx]} className="border-border">
-                  <AccordionTrigger className="px-2">
+                  <AccordionTrigger className="group px-2">
                     <div className="flex items-center gap-3 text-left">
                       <div className="rounded-md border border-border bg-background/30 p-2">
                         <Icon className="h-4 w-4 text-primary" />
                       </div>
                       <div className="flex flex-col">
                         <span className="text-sm font-semibold text-foreground">{project.title}</span>
-                        <span className="text-xs text-muted-foreground line-clamp-1">{project.description}</span>
+                        {/* Preview only: the open panel shows the full description. */}
+                        <span className="text-xs text-muted-foreground line-clamp-1 group-data-[state=open]:hidden">
+                          {project.description}
+                        </span>
                       </div>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent className="px-2">
+                    <p className="mb-5 text-sm text-muted-foreground">{project.description}</p>
+                    <div className="text-xs text-muted-foreground mb-2">$ highlights</div>
                     <div className="mb-4 flex flex-wrap gap-2">
                       {project.highlights.map((h) => (
                         <span key={h} className="px-2.5 py-1 text-xs rounded-md bg-secondary text-secondary-foreground font-medium">
@@ -165,6 +170,7 @@ const Projects = () => {
                         </span>
                       ))}
                     </div>
+                    <div className="text-xs text-muted-foreground mb-2">$ tech</div>
                     <div className="mb-4 flex flex-wrap gap-2">
                       {project.techStack.map((t) => (
                         <span key={t} className="px-2.5 py-1 text-xs rounded-md bg-secondary text-secondary-foreground font-medium">

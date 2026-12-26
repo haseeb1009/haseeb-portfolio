@@ -10,12 +10,12 @@ const Footer = () => {
           </div>
 
           {/* Quick links */}
-          <div className="flex items-center gap-6 text-sm">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 text-sm">
             <a
               href="https://linkedin.com/in/haseeb1009"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex min-h-11 md:min-h-0 items-center text-muted-foreground hover:text-foreground transition-colors"
             >
               LinkedIn
             </a>
@@ -23,7 +23,7 @@ const Footer = () => {
               href="https://github.com/haseeb1009"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex min-h-11 md:min-h-0 items-center text-muted-foreground hover:text-foreground transition-colors"
             >
               GitHub
             </a>
@@ -31,7 +31,7 @@ const Footer = () => {
               href="https://stackoverflow.com/users/5200984/muhammad-haseeb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex min-h-11 md:min-h-0 items-center text-muted-foreground hover:text-foreground transition-colors"
             >
               StackOverflow
             </a>
@@ -39,7 +39,7 @@ const Footer = () => {
               href="https://dev.to/haseeb1009"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex min-h-11 md:min-h-0 items-center text-muted-foreground hover:text-foreground transition-colors"
             >
               DEV.to
             </a>

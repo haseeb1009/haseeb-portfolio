@@ -1,66 +1,39 @@
 import { ArrowDown, Github, Linkedin, Mail, FileText, Code2, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+
+const COMMAND = "$ whoami";
+
+const profileLinks = [
+  { label: "GitHub", href: "https://github.com/haseeb1009", icon: Github },
+  { label: "LinkedIn", href: "https://linkedin.com/in/haseeb1009", icon: Linkedin },
+  { label: "DEV.to", href: "https://dev.to/haseeb1009", icon: FileText },
+  { label: "Stack Overflow", href: "https://stackoverflow.com/users/5200984/muhammad-haseeb", icon: Code2 },
+  { label: "Email", href: "mailto:haseeb.940@gmail.com", icon: Mail },
+];
 
 const Hero = () => {
-  // Starts false so the first client render matches the pre-rendered HTML.
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  const commandFull = "$ whoami";
+  // Starts empty so the first client render matches the pre-rendered HTML.
   const [commandTyped, setCommandTyped] = useState("");
-
-  const techKeywords = useMemo(() => ["React", "Vue.js", "JavaScript", "TypeScript"], []);
-  const [techIdx, setTechIdx] = useState(0);
-  const [techVisible, setTechVisible] = useState(true);
 
   useEffect(() => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
-      setPrefersReducedMotion(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setCommandTyped(commandFull);
+      setCommandTyped(COMMAND);
       return;
     }
     let i = 0;
     const t = window.setInterval(() => {
       i += 1;
-      setCommandTyped(commandFull.slice(0, i));
-      if (i >= commandFull.length) window.clearInterval(t);
+      setCommandTyped(COMMAND.slice(0, i));
+      if (i >= COMMAND.length) window.clearInterval(t);
     }, 55);
     return () => window.clearInterval(t);
-  }, [commandFull, prefersReducedMotion]);
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const interval = window.setInterval(() => {
-      setTechVisible(false);
-      window.setTimeout(() => {
-        setTechIdx((v) => (v + 1) % techKeywords.length);
-        setTechVisible(true);
-      }, 160);
-    }, 1600);
-    return () => window.clearInterval(interval);
-  }, [prefersReducedMotion, techKeywords.length]);
+  }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10 pt-24 md:pt-28">
+    <section className="relative min-h-svh flex items-center justify-center overflow-hidden">
+      <div className="container mx-auto px-6 relative z-10 pt-24 pb-8">
         <div className="max-w-5xl mx-auto">
-          <div className="flex items-center justify-between gap-4 mb-6">
-            <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-2 rounded-md border border-border bg-card/60 px-3 py-2">
-                <span className="inline-flex h-2 w-2 rounded-full bg-primary" />
-                available_for_opportunities=true
-              </span>
-            </div>
-            <div className="hidden md:flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="rounded-md border border-border bg-card/60 px-3 py-2">Tip: press ⌘K</span>
-            </div>
-          </div>
-
           {/* Terminal window */}
           <div className="rounded-2xl border border-border bg-card/60 backdrop-blur card-shadow overflow-hidden">
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
@@ -75,105 +48,63 @@ const Hero = () => {
               </div>
             </div>
 
-            <div className="p-6 md:p-10">
-              <p className="text-2xl md:text-3xl font-semibold text-foreground mb-6">
-                <span className="text-muted-foreground">{commandTyped}</span>
+            <div className="px-6 py-8 md:px-12 md:py-14">
+              <p className="text-base md:text-lg text-muted-foreground">
+                {commandTyped}
                 <span className="terminal-caret" aria-hidden="true">
                   ▌
                 </span>
               </p>
 
-              <h1 className="text-sm md:text-base leading-relaxed text-primary">
-                Muhammad Haseeb{" "}
-                <span className="block text-muted-foreground">Senior Frontend Engineer</span>
-              </h1>
-
-              <pre className="whitespace-pre-wrap text-sm md:text-base leading-relaxed text-muted-foreground">
-                Berlin, Germany{"\n"}
-                {"\n"}
-                7+ years building performant UIs with{" "}
-                <span
-                  className={`text-foreground inline-block transition-opacity duration-200 ${
-                    prefersReducedMotion || techVisible ? "opacity-100" : "opacity-0"
-                  }`}
-                >
-                  {prefersReducedMotion ? "React" : techKeywords[techIdx]}
+              <h1 className="mt-3 md:mt-4">
+                {/* The name stacks on phones and runs on one line from 640px. */}
+                <span className="block text-[clamp(2.5rem,14vw,3.75rem)] md:text-[4rem] lg:text-[5rem] font-bold leading-none tracking-[-0.04em] text-primary">
+                  Muhammad Haseeb
+                </span>{" "}
+                <span className="mt-4 md:mt-5 block text-xl md:text-[1.75rem] font-medium leading-snug text-foreground">
+                  Senior Frontend Engineer
                 </span>
-                {"\n"}
-                I help teams turn complex product ideas into performant, well-typed user interfaces that scale in the real world.
-              </pre>
+              </h1>
+              <p className="mt-1 text-base md:text-lg text-muted-foreground">Berlin, Germany</p>
 
-              <div className="mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button
-                    className="bg-primary text-primary-foreground hover:bg-primary/90"
-                    onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-                  >
-                    View work
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="border-border bg-background/40 hover:bg-secondary"
-                    onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-                  >
-                    Contact
-                  </Button>
-                </div>
+              <p className="mt-6 md:mt-8 max-w-[62ch] text-pretty text-base leading-relaxed text-muted-foreground">
+                7+ years building with <span className="text-foreground">React, TypeScript and Vue.js</span>. I help teams
+                turn complex product ideas into performant, well-typed user interfaces that scale in the real world.
+              </p>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href="https://github.com/haseeb1009"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background/30 px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
-                  >
-                    <Github className="h-4 w-4" />
-                    GitHub
-                  </a>
-                  <a
-                    href="https://linkedin.com/in/haseeb1009"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background/30 px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
-                  >
-                    <Linkedin className="h-4 w-4" />
-                    LinkedIn
-                  </a>
-                  <a
-                    href="https://dev.to/haseeb1009"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background/30 px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
-                  >
-                    <FileText className="h-4 w-4" />
-                    DEV.to
-                  </a>
-                  <a
-                    href="mailto:haseeb.940@gmail.com"
-                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background/30 px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
-                  >
-                    <Mail className="h-4 w-4" />
-                    Email
-                  </a>
-                  <a
-                    href="https://stackoverflow.com/users/5200984/muhammad-haseeb"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md border border-border bg-background/30 px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
-                  >
-                    <Code2 className="h-4 w-4" />
-                    SO
-                  </a>
-                </div>
+              <div className="mt-8 md:mt-10 flex flex-wrap items-center gap-3">
+                <Button asChild size="lg" className="px-6 bg-primary text-primary-foreground hover:bg-primary/90">
+                  <a href="#projects">View work</a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="px-6 border-border bg-background/40 hover:bg-secondary hover:text-foreground">
+                  <a href="#contact">Contact</a>
+                </Button>
               </div>
             </div>
+
+            <ul className="flex flex-wrap gap-x-6 border-t border-border px-6 py-1.5 md:px-12">
+              {profileLinks.map(({ label, href, icon: Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                    className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <Icon className="h-4 w-4" />
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Scroll indicator */}
-          <div className="mt-10 flex flex-col items-center gap-2 text-muted-foreground">
-            <span className="text-xs">scroll</span>
-            <ArrowDown className="w-5 h-5 animate-bounce" />
-          </div>
+          <a
+            href="#experience"
+            className="mx-auto mt-6 flex min-h-11 w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Experience
+            <ArrowDown className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </section>

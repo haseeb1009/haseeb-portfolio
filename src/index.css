@@ -30,7 +30,7 @@
     --destructive-foreground: 210 40% 98%;
 
     --border: 220 18% 18%;
-    --input: 220 18% 18%;
+    --input: 218 12% 44%; /* 3:1 against cards, so form fields have visible edges */
     --ring: 142 76% 48%;
 
     --radius: 0.6rem;
@@ -50,6 +50,24 @@
 @layer base {
   * {
     @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   body {

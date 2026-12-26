@@ -6,7 +6,7 @@ const experiences = [
   {
     company: "Aleph Alpha GmbH",
     companyUrl: "https://www.linkedin.com/company/aleph-alpha/posts/?feedView=all",
-    role: "Frontend Engineer",
+    role: "Senior Frontend Engineer",
     location: "Germany",
     period: "Jan 2025 – Present",
     description: [
@@ -31,6 +31,7 @@ const experiences = [
   },
   {
     company: "Aera Technology",
+    clientOf: "Emumba",
     companyUrl: "https://www.linkedin.com/company/aera-technology/posts/?feedView=all",
     role: "Senior Frontend Developer",
     location: "Romania",
@@ -65,7 +66,7 @@ const Experience = () => {
   );
 
   return (
-    <section id="experience" className="py-24 relative">
+    <section id="experience" tabIndex={-1} className="py-24 relative focus:outline-none">
       <div className="container mx-auto px-6">
         {/* Section header */}
         <div className="text-center mb-16">
@@ -107,6 +108,9 @@ const Experience = () => {
                           <div>
                             <div className="text-sm font-semibold text-foreground">{exp.company}</div>
                             <div className="text-xs text-muted-foreground">{exp.role}</div>
+                            {exp.clientOf && (
+                              <div className="text-xs text-muted-foreground">Client project through {exp.clientOf}</div>
+                            )}
                           </div>
                           <div className="text-xs text-muted-foreground">{exp.period}</div>
                         </div>
@@ -143,6 +147,9 @@ const Experience = () => {
                           {exp.company}
                           <ExternalLink className="h-4 w-4" />
                         </a>
+                        {exp.clientOf && (
+                          <div className="text-xs text-muted-foreground">Client project through {exp.clientOf}</div>
+                        )}
                       </div>
                     </div>
 
@@ -191,6 +198,9 @@ const Experience = () => {
                   <div className="flex flex-col text-left">
                     <span className="text-sm font-semibold text-foreground">{exp.company}</span>
                     <span className="text-xs text-muted-foreground">{exp.role} • {exp.period}</span>
+                    {exp.clientOf && (
+                      <span className="text-xs text-muted-foreground">Client project through {exp.clientOf}</span>
+                    )}
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="px-2">
@@ -198,7 +208,7 @@ const Experience = () => {
                     href={exp.companyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground mb-3"
+                    className="inline-flex min-h-11 items-center gap-2 text-xs text-muted-foreground hover:text-foreground"
                   >
                     {exp.company} <ExternalLink className="h-4 w-4" />
                   </a>

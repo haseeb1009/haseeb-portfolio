@@ -16,7 +16,7 @@ const Blog = () => {
   });
 
   return (
-    <section id="blog" className="py-24 bg-secondary/30 relative overflow-hidden">
+    <section id="blog" tabIndex={-1} className="focus:outline-none py-24 bg-secondary/30 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         {/* Section header */}
         <div className="text-center mb-16">
@@ -106,12 +106,12 @@ const Blog = () => {
                     <h3 className="text-lg font-semibold mb-2 text-foreground group-hover:text-primary transition-colors line-clamp-2">
                       {post.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground mb-4 line-clamp-2 flex-grow">
+                    <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
                       {post.description}
                     </p>
 
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-1.5 mb-4">
+                    {/* Tags (mt-auto pins this row and the link to the card's bottom edge) */}
+                    <div className="mt-auto flex flex-wrap gap-1.5 mb-4">
                       {post.tag_list.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
