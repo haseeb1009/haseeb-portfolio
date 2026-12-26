@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 
 const COMMAND = "$ whoami";
+const TECH_KEYWORDS = ["React", "Vue.js", "JavaScript", "TypeScript"];
 
 const profileLinks = [
   { label: "GitHub", href: "https://github.com/haseeb1009", icon: Github },
@@ -15,6 +16,8 @@ const profileLinks = [
 const Hero = () => {
   // Starts empty so the first client render matches the pre-rendered HTML.
   const [commandTyped, setCommandTyped] = useState("");
+  const [techIdx, setTechIdx] = useState(0);
+  const [techVisible, setTechVisible] = useState(true);
 
   useEffect(() => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
@@ -28,6 +31,23 @@ const Hero = () => {
       if (i >= COMMAND.length) window.clearInterval(t);
     }, 55);
     return () => window.clearInterval(t);
+  }, []);
+
+  // Rotate the technology word: fade out, swap, fade in.
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+    let swap: number | undefined;
+    const interval = window.setInterval(() => {
+      setTechVisible(false);
+      swap = window.setTimeout(() => {
+        setTechIdx((v) => (v + 1) % TECH_KEYWORDS.length);
+        setTechVisible(true);
+      }, 160);
+    }, 1600);
+    return () => {
+      window.clearInterval(interval);
+      window.clearTimeout(swap);
+    };
   }, []);
 
   return (
@@ -68,8 +88,21 @@ const Hero = () => {
               <p className="mt-1 text-base md:text-lg text-muted-foreground">Berlin, Germany</p>
 
               <p className="mt-6 md:mt-8 max-w-[62ch] text-pretty text-base leading-relaxed text-muted-foreground">
-                7+ years building with <span className="text-foreground">React, TypeScript and Vue.js</span>. I help teams
-                turn complex product ideas into performant, well-typed user interfaces that scale in the real world.
+                7+ years building performant UIs with{" "}
+                {/* Screen readers get the whole list; the rotating word is visual only. */}
+                <span className="sr-only">React, Vue.js, JavaScript and TypeScript.</span>
+                <span
+                  aria-hidden="true"
+                  className={`inline-block text-foreground transition-opacity duration-200 ${
+                    techVisible ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  {TECH_KEYWORDS[techIdx]}
+                </span>
+                <span className="block">
+                  I help teams turn complex product ideas into performant, well-typed user interfaces that scale in the
+                  real world.
+                </span>
               </p>
 
               <div className="mt-8 md:mt-10 flex flex-wrap items-center gap-3">
